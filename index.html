@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Báo Bình An</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+<style>
+/* VOICE everyday and tender: an app a 70-year-old can use with one thumb
+   IDEA a quiet morning ritual, like lighting incense: one big button, one smiling lotus
+   PICTURE the phone screen itself: lotus mascot above a large green "Báo bình an" button
+   COLOUR blush ground, lotus pink accent, leaf green for "safe", alarm orange for SOS
+   TYPE Be Vietnam Pro, built for Vietnamese diacritics
+   LAYOUT one centred phone column (max 440px), full screen on a phone, framed on wider screens */
+:root{color-scheme:light dark;--bg:light-dark(#fff3ef,#1b1416);--card:light-dark(#ffffff,#271d20);--ink:light-dark(#2b1d1f,#f6ebe8);--soft:light-dark(#76605f,#c3aeab);--line:light-dark(#f0dcd6,#3b2c2f);--go:light-dark(#1d8a55,#2fb071);--goink:#fff;--lotus:light-dark(#e0507a,#f2789a);--lotus2:light-dark(#ffd6e1,#5c2c3a);--warn:light-dark(#e3561b,#ff7a3d);--wash:light-dark(#fde6ec,#33232a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+body.big{font-size:20px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--lotus);outline-offset:2px}
+.phone{max-width:440px;min-height:100%;margin:0 auto;display:flex;flex-direction:column;background:var(--bg);padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(min-width:600px){body{background:color-mix(in srgb,var(--bg) 70%,var(--lotus2))}.phone{margin:24px auto;min-height:calc(100% - 48px);border-radius:36px;border:10px solid var(--ink);overflow:hidden}}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:14px 16px}
+.ico{width:48px;height:48px;border-radius:50%;border:0;background:transparent;display:grid;place-items:center}
+.ico svg{width:26px;height:26px}
+.sos{background:var(--warn);color:#fff}
+.brand{font-weight:800;font-size:18px;color:var(--lotus)}
+main{flex:1;padding:4px 20px 28px;display:flex;flex-direction:column;gap:18px}
+.hello{text-align:center;margin-top:8px}
+h1{font-size:30px;line-height:1.1;margin:0;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:22px;margin:0 0 6px;font-weight:800;line-height:1.2}
+p{margin:0}
+.muted{color:var(--soft)}
+.mascot{display:block;margin:0 auto;width:150px;height:150px}
+.status{text-align:center;font-size:1.05em}
+.status b.no{color:var(--warn)}.status b.ok{color:var(--go)}
+.big-btn{width:100%;min-height:84px;border:0;border-radius:999px;background:var(--go);color:var(--goink);font-size:1.45em;font-weight:800;box-shadow:0 6px 0 color-mix(in srgb,var(--go) 60%,#000);transition:transform .08s}
+.big-btn:active{transform:translateY(4px);box-shadow:0 2px 0 color-mix(in srgb,var(--go) 60%,#000)}
+.btn{min-height:52px;border-radius:16px;border:2px solid var(--line);background:var(--card);padding:10px 16px;font-weight:700}
+.btn.pri{background:var(--go);border-color:var(--go);color:#fff}
+.btn.warn{background:var(--warn);border-color:var(--warn);color:#fff}
+.card{background:var(--card);border-radius:22px;padding:18px;border:1px solid var(--line)}
+.quote{font-size:1.1em;line-height:1.5;margin:8px 0 4px}
+.qhead{display:flex;justify-content:space-between;align-items:center;color:var(--lotus);font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chip{min-height:48px;padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:600}
+.chip[aria-pressed=true]{border-color:var(--lotus);background:var(--wash)}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center;font-size:13px}
+.dot{width:34px;height:34px;margin:4px auto 0;border-radius:50%;display:grid;place-items:center;background:var(--wash);color:var(--soft);font-weight:700}
+.dot.on{background:var(--go);color:#fff}
+.dot.miss{background:color-mix(in srgb,var(--warn) 25%,var(--card));color:var(--warn)}
+.banner{border-radius:16px;padding:12px 14px;font-weight:600}
+.banner.warn{background:color-mix(in srgb,var(--warn) 16%,var(--card));color:var(--warn)}
+.banner.pause{background:var(--wash)}
+.note{font-size:13px;color:var(--soft);text-align:center}
+.sheet-bg{position:fixed;inset:0;background:rgba(20,10,12,.45);display:flex;align-items:flex-end;justify-content:center;z-index:9}
+.sheet{width:100%;max-width:440px;max-height:88%;overflow:auto;background:var(--bg);border-radius:26px 26px 0 0;padding:22px 20px calc(24px + env(safe-area-inset-bottom,0));display:flex;flex-direction:column;gap:14px}
+.menu button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:56px;padding:10px 4px;border:0;border-bottom:1px solid var(--line);background:none;font-weight:600;text-align:left}
+.menu button span{color:var(--soft);font-weight:500;font-size:.85em}
+.times{height:264px;overflow-y:auto;scroll-snap-type:y mandatory;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.times button{display:block;width:100%;height:56px;border:0;background:none;scroll-snap-align:center;font-size:1.05em;color:var(--soft)}
+.times button[aria-pressed=true]{color:var(--ink);font-weight:800;border-block:2px solid var(--ink);background:var(--wash)}
+label{display:block;font-weight:600;margin-bottom:4px}
+input,select{width:100%;min-height:52px;font-size:16px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card)}
+.row{display:flex;gap:10px;align-items:center}
+.row>*{flex:1}
+.contact{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+.contact .x{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card)}
+.msg{background:var(--card);border-radius:18px;padding:12px 14px;border:1px solid var(--line)}
+.msg small{display:block;color:var(--soft);font-size:13px;margin-bottom:4px}
+.notif{display:flex;gap:12px;background:var(--card);border-radius:18px;padding:12px;border:1px solid var(--line)}
+.notif .ap{flex:none;width:40px;height:40px;border-radius:10px;background:var(--wash);display:grid;place-items:center}
+.notif .ap svg{width:32px;height:32px}
+.steps{display:flex;gap:6px;justify-content:center}
+.steps i{width:28px;height:6px;border-radius:3px;background:var(--line)}
+.steps i.on{background:var(--lotus)}
+.fam{display:flex;gap:14px;align-items:center}
+.fam .face{flex:none;width:64px;height:64px}
+.pill{display:inline-block;padding:4px 12px;border-radius:999px;font-weight:700;font-size:.85em}
+.pill.ok{background:color-mix(in srgb,var(--go) 18%,var(--card));color:var(--go)}
+.pill.no{background:color-mix(in srgb,var(--warn) 18%,var(--card));color:var(--warn)}
+.pill.wait{background:var(--wash);color:var(--lotus)}
+.toggle{display:flex;justify-content:space-between;align-items:center;min-height:56px}
+.toggle input{width:56px;min-height:32px;accent-color:var(--go)}
+@media(prefers-reduced-motion:no-preference){.pop{animation:pop .5s ease-out}@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}}
+.btn.sm{min-height:44px;padding:6px 12px;font-size:14px}
+.ladder{list-style:none;margin:0;padding:0;display:grid;gap:0;border-left:3px solid var(--line);margin-left:8px}
+.ladder li{position:relative;padding:6px 0 10px 18px;display:grid}
+.ladder li::before{content:"";position:absolute;left:-9px;top:10px;width:15px;height:15px;border-radius:50%;background:var(--card);border:3px solid var(--line)}
+.ladder li.done::before{background:var(--warn);border-color:var(--warn)}
+.ladder li.todo{color:var(--soft)}
+.ladder b{font-size:14px}
+.priv{margin:8px 0 0;padding-left:20px;display:grid;gap:6px}
+.toggle span{padding-right:12px}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="bar">
+    <button class="ico" id="menuBtn" aria-label="Mở menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <span class="brand">Báo Bình An</span>
+    <button class="ico sos" id="sosBtn" aria-label="Báo khẩn cấp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17v-4a5 5 0 0 1 10 0v4M5 17h14M12 3v2M4.5 6.5l1.4 1.4M19.5 6.5l-1.4 1.4"/></svg></button>
+  </div>
+  <main id="app"></main>
+</div>
+<div id="sheet"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="lotus" viewBox="0 0 160 160">
+    <ellipse cx="80" cy="140" rx="54" ry="9" fill="currentColor" opacity=".12"/>
+    <path d="M80 136c-30 0-58-10-66-34 22 2 40 12 50 26z" fill="#7cc6a0"/>
+    <path d="M80 136c30 0 58-10 66-34-22 2-40 12-50 26z" fill="#5db389"/>
+    <path d="M80 132C52 128 30 104 34 70c18 8 36 30 46 62z" fill="#f4a3bb"/>
+    <path d="M80 132c28-4 50-28 46-62-18 8-36 30-46 62z" fill="#ef8fab"/>
+    <path d="M80 134C56 116 50 74 80 30c30 44 24 86 0 104z" fill="#f7b8c9"/>
+    <path d="M80 30c30 44 24 86 0 104 10-30 12-70 0-104z" fill="#ee9ab3"/>
+    <circle cx="70" cy="86" r="4" fill="#3a2226"/><circle cx="90" cy="86" r="4" fill="#3a2226"/>
+    <path d="M70 99q10 9 20 0" fill="none" stroke="#3a2226" stroke-width="3.4" stroke-linecap="round"/>
+    <circle cx="62" cy="96" r="5" fill="#ff7a9c" opacity=".5"/><circle cx="98" cy="96" r="5" fill="#ff7a9c" opacity=".5"/>
+  </symbol>
+</svg>
+<script>
+{
+const KEY='baobinhan.v1';
+const CADAO=[
+ ['Công cha như núi Thái Sơn, nghĩa mẹ như nước trong nguồn chảy ra.','Ca dao'],
+ ['Ăn quả nhớ kẻ trồng cây.','Tục ngữ'],
+ ['Một cây làm chẳng nên non, ba cây chụm lại nên hòn núi cao.','Ca dao'],
+ ['Có công mài sắt, có ngày nên kim.','Tục ngữ'],
+ ['Bầu ơi thương lấy bí cùng, tuy rằng khác giống nhưng chung một giàn.','Ca dao'],
+ ['Lá lành đùm lá rách.','Tục ngữ'],
+ ['Uống nước nhớ nguồn.','Tục ngữ'],
+ ['Gần mực thì đen, gần đèn thì rạng.','Tục ngữ'],
+ ['Ai ơi bưng bát cơm đầy, dẻo thơm một hạt đắng cay muôn phần.','Ca dao'],
+ ['Người ta là hoa đất.','Tục ngữ']
+];
+const WD=['Chủ nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'];
+const OPEN_BEFORE=240; // cửa sổ báo bình an mở trước giờ hẹn 4 tiếng
+const pad=n=>String(n).padStart(2,'0');
+const dkey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtT=m=>{m=((m%1440)+1440)%1440;const h=Math.floor(m/60),mm=m%60;return h+':'+pad(mm)+(h<12?' sáng':h<18?' chiều':' tối')};
+const now=()=>new Date();
+const nowMin=()=>{const d=now();return d.getHours()*60+d.getMinutes()};
+const clock=()=>{const d=now();return pad(d.getHours())+':'+pad(d.getMinutes())};
+
+function blank(){return {v:2,done:false,name:'',call:'bác',times:[570],address:'',shareLoc:false,callSelf:true,big:false,pause:null,mood:{},log:{},msgs:[],sent:{},contacts:[]}}
+function sample(){
+  const s=blank();Object.assign(s,{done:true,name:'Lan',call:'bác',times:[570,1200],address:'Số 12 ngõ 45 phố Mẫu, phường Mẫu, Hà Nội',shareLoc:true,
+    contacts:[{name:'Minh',rel:'Con trai',phone:'0900 000 111',ch:'Zalo'},{name:'Hà',rel:'Con gái',phone:'0900 000 222',ch:'Tin nhắn SMS'}]});
+  const d=now();
+  for(let i=1;i<=6;i++){const x=new Date(d);x.setDate(d.getDate()-i);if(i!==4)s.log[dkey(x)]={570:fmtT(440+i*7),1200:fmtT(1150+i*3)}}
+  return s;
+}
+function migrate(o){
+  if(!o)return null;
+  if(o.v===2)return o;
+  const s=Object.assign(blank(),o);s.v=2;s.times=[o.deadline||570];delete s.deadline;
+  for(const k in s.log){if(typeof s.log[k]==='string')s.log[k]={[s.times[0]]:s.log[k]}}
+  s.sent=s.sent||{};return s;
+}
+let S;
+try{S=migrate(JSON.parse(localStorage.getItem(KEY)))||sample()}catch(e){S=sample()}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const app=document.getElementById('app'),sheet=document.getElementById('sheet');
+const call=()=>S.call.charAt(0).toUpperCase()+S.call.slice(1);
+const who=()=>call()+' '+S.name;
+const today=()=>dkey(now());
+const paused=()=>!!(S.pause&&S.pause>=today());
+const slots=()=>[...S.times].sort((a,b)=>a-b);
+const dayLog=k=>S.log[k]||{};
+const timesTxt=()=>slots().map(fmtT).join(' và ');
+
+// Chuỗi báo động: phút sau giờ hẹn -> việc làm
+function ladder(){
+  const L=[];
+  if(S.callSelf)L.push({at:0,txt:`Sen gọi điện cho ${S.call}`,kind:'callself'});
+  L.push({at:15,txt:'Nhắn tất cả người thân',kind:'notify'});
+  S.contacts.forEach((c,i)=>L.push({at:30+15*i,txt:`Gọi điện cho ${c.name}`,kind:'call',i}));
+  return L;
+}
+function alertText(slot){
+  let t=`${who()} chưa báo bình an (giờ hẹn ${fmtT(slot)}, hôm nay). Con hãy gọi hỏi thăm.`;
+  if(S.address)t+=` Địa chỉ: ${S.address}.`;
+  if(S.shareLoc)t+=' Vị trí cuối cùng của điện thoại: kèm bản đồ (bản chính thức).';
+  return t;
+}
+function push(to,ch,text,kind){S.msgs.unshift({t:clock(),to,ch,text,kind});S.msgs=S.msgs.slice(0,40)}
+function sendAll(text,kind){S.contacts.forEach(c=>push(c.name,c.ch,text,kind))}
+
+// Trạng thái hôm nay
+function state(){
+  const m=nowMin(),k=today(),lg=dayLog(k),sl=slots();
+  const late=paused()?[]:sl.filter(s=>s<=m&&!lg[s]);
+  const next=sl.find(s=>s>m&&!lg[s]);
+  const prev=s=>{const i=sl.indexOf(s);return i>0?sl[i-1]:-1};
+  const openAt=s=>Math.max(prev(s),s-OPEN_BEFORE);
+  const anyToday=Object.keys(lg).length>0;
+  const canCheck=late.length>0||(next!==undefined&&(m>=openAt(next)||!anyToday));
+  return {m,k,lg,sl,late,next,openAt,canCheck,anyToday};
+}
+// Giả lập các bước báo động đã tới
+function runLadder(){
+  const st=state();if(!st.late.length)return;
+  const slot=st.late[0],mins=st.m-slot;
+  ladder().forEach((step,idx)=>{
+    const id=st.k+'|'+slot+'|'+idx;
+    if(mins>=step.at&&!S.sent[id]){
+      S.sent[id]=1;
+      if(step.kind==='callself')push(S.call+' '+S.name,'Gọi điện tự động',`Cuộc gọi: "Chào ${S.call}, Sen đây. ${call()} bấm phím 1 nếu bình an nhé."`,'callself');
+      if(step.kind==='notify')sendAll(alertText(slot),'late');
+      if(step.kind==='call'){const c=S.contacts[step.i];c&&push(c.name,'Gọi điện tự động',`Cuộc gọi: "${who()} chưa báo bình an từ ${fmtT(slot)}. Bấm phím 1 nếu anh chị đã liên lạc được."`,'call')}
+    }
+  });
+  save();
+}
+function checkIn(){
+  const st=state();const t=fmtT(st.m);const marks=[];
+  st.sl.forEach(s=>{if(st.lg[s])return;if(s<=st.m)marks.push(s);else if(s===st.next&&st.canCheck)marks.push(s)});
+  if(!marks.length)return false;
+  const wasLate=st.late.length>0&&st.m-st.late[0]>=15;
+  S.log[st.k]=Object.assign({},st.lg);marks.forEach(s=>S.log[st.k][s]=t);
+  if(wasLate)sendAll(`${who()} đã báo bình an lúc ${t}. Mọi việc ổn rồi.`,'ok');
+  save();return true;
+}
+
+function week(){
+  const d=now();let h='';
+  for(let i=6;i>=0;i--){const x=new Date(d);x.setDate(d.getDate()-i);const n=Object.keys(dayLog(dkey(x))).length;const on=n>0,miss=!on&&i>0;
+    h+=`<div>${i===0?'Nay':['CN','T2','T3','T4','T5','T6','T7'][x.getDay()]}<div class="dot ${on?'on':miss?'miss':''}">${on?'✓':x.getDate()}</div></div>`}
+  return h;
+}
+function streak(){let n=0;const d=now();for(let i=0;i<60;i++){const x=new Date(d);x.setDate(d.getDate()-i);if(Object.keys(dayLog(dkey(x))).length)n++;else if(i>0)break}return n}
+function ladderHtml(mins){
+  return `<ol class="ladder">${ladder().map(s=>{const st=mins===undefined?'':mins>=s.at?'done':'todo';return `<li class="${st}"><b>${s.at===0?'Đúng giờ hẹn':'+'+s.at+' phút'}</b><span>${esc(s.txt)}</span></li>`}).join('')}<li class="${mins===undefined?'':'todo'}"><b>Bất cứ lúc nào</b><span>Có người bấm "đã liên lạc được" thì dừng</span></li></ol>`;
+}
+
+function render(){
+  document.body.classList.toggle('big',!!S.big);
+  if(!S.done)return onboard(1);
+  runLadder();
+  const st=state();
+  const q=CADAO[(now().getDate()+now().getMonth())%CADAO.length];
+  const d=now(),dateTxt=`${WD[d.getDay()]}, ${d.getDate()}/${d.getMonth()+1}`;
+  let h=`<div class="hello"><h1>Chào ${esc(S.call)} ${esc(S.name)}!</h1></div>`;
+  if(paused())h+=`<div class="banner pause">Đang tạm nghỉ đến hết ngày ${S.pause.split('-').reverse().slice(0,2).join('/')}. Con cháu sẽ không nhận cảnh báo.</div>`;
+  if(st.late.length){
+    const slot=st.late[0],mins=st.m-slot;
+    h+=`<svg class="mascot" aria-hidden="true"><use href="#lotus"/></svg>
+    <p class="status">${esc(call())} <b class="no">chưa báo bình an</b> lúc ${fmtT(slot)}.<br>Bấm ngay để con cháu yên tâm.</p>
+    <button class="big-btn" id="checkBtn">✓ Báo bình an</button>
+    <div class="banner warn">Đã quá giờ hẹn ${mins} phút. Sen đang làm theo các bước dưới:</div>${ladderHtml(mins)}`;
+  }else if(st.canCheck&&!(st.anyToday&&st.next===undefined)){
+    h+=`<svg class="mascot" aria-hidden="true"><use href="#lotus"/></svg>
+    <p class="status">${esc(call())} <b class="no">chưa báo bình an</b>${st.anyToday?' lần tới':' hôm nay'}.<br>Bấm nút trước ${fmtT(st.next)} nhé.</p>
+    <button class="big-btn" id="checkBtn">✓ Báo bình an</button>`;
+  }else{
+    const ks=Object.keys(st.lg).map(Number).sort((a,b)=>a-b),last=st.lg[ks[ks.length-1]],mo=S.mood[st.k];
+    const nx=st.next!==undefined?`Lần báo tới: ${fmtT(st.next)} hôm nay (mở từ ${fmtT(st.openAt(st.next))}).`:`Hẹn ${esc(S.call)} trước ${fmtT(st.sl[0])} ngày mai.`;
+    h+=`<svg class="mascot pop" aria-hidden="true"><use href="#lotus"/></svg>
+    <div class="status"><b class="ok">${esc(call())} đã báo bình an lúc ${esc(last)}, ${dateTxt}.</b><br><span class="muted">${nx}</span></div>
+    <div><p class="note" style="margin-bottom:8px">Hôm nay ${esc(S.call)} thấy thế nào?</p><div class="chips">${['Khỏe','Hơi mệt','Muốn con gọi'].map(x=>`<button class="chip" data-mood="${x}" aria-pressed="${mo===x}">${x}</button>`).join('')}</div></div>`;
+  }
+  h+=`<div class="card"><div class="qhead"><span>Ca dao hôm nay</span><button class="btn sm" id="copyQ">Chép</button></div><p class="quote">“${q[0]}”</p><p class="muted">${q[1]}</p></div>
+  <div class="card"><h2>${streak()} ngày liền</h2><div class="week">${week()}</div><p class="note" style="margin-top:10px;text-align:left">Giờ hẹn: ${timesTxt()}</p></div>
+  <p class="note">Bản thử: chưa gửi tin, gọi điện thật; tên, địa chỉ, số điện thoại là mẫu.</p>`;
+  app.innerHTML=h;
+  const cb=document.getElementById('checkBtn');
+  if(cb)cb.onclick=()=>{checkIn();render()};
+  app.querySelectorAll('[data-mood]').forEach(b=>b.onclick=()=>{S.mood[st.k]=b.dataset.mood;const w=b.dataset.mood==='Muốn con gọi';if(w)sendAll(`${who()} nhắn: muốn con gọi điện hôm nay.`,'mood');save();render();if(w)toast('Đã nhắn các con gọi cho '+S.call+'.')});
+  document.getElementById('copyQ').onclick=async e=>{try{await navigator.clipboard.writeText(q[0]+' ('+q[1]+')');e.target.textContent='Đã chép'}catch(x){e.target.textContent='Không chép được'}};
+}
+
+function open(html,after){
+  sheet.innerHTML=`<div class="sheet-bg" id="bg"><div class="sheet" role="dialog" aria-modal="true">${html}</div></div>`;
+  document.getElementById('bg').onclick=e=>{if(e.target.id==='bg')close()};
+  sheet.querySelectorAll('[data-close]').forEach(b=>b.onclick=close);
+  after&&after();
+}
+function close(){sheet.innerHTML='';render()}
+function toast(t){open(`<h2>${esc(t)}</h2><button class="btn pri" data-close>Đóng</button>`)}
+const $=id=>document.getElementById(id);
+
+function timePicker(sel){
+  let h='';for(let m=300;m<=1320;m+=30)h+=`<button type="button" data-t="${m}" aria-pressed="${m===sel}">${fmtT(m)}</button>`;
+  return `<div class="times" id="times">${h}</div>`;
+}
+function bindTimes(cb){
+  const box=$('times');
+  const cur=box.querySelector('[aria-pressed=true]');cur&&cur.scrollIntoView({block:'center'});
+  box.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{box.querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');b.scrollIntoView({block:'center',behavior:'smooth'});cb(+b.dataset.t)});
+}
+function contactList(){
+  return S.contacts.map((c,i)=>`<div class="contact"><div><b>${i+1}. ${esc(c.name)}</b> · ${esc(c.rel)}<br><span class="muted">${esc(c.phone)} · qua ${esc(c.ch)}</span></div><div class="row" style="flex:none;gap:6px">${i>0?`<button class="x" data-up="${i}" aria-label="Đưa ${esc(c.name)} lên trước">↑</button>`:''}<button class="x" data-del="${i}" aria-label="Xoá ${esc(c.name)}">✕</button></div></div>`).join('')||'<p class="muted">Chưa có người thân nào.</p>';
+}
+function contactForm(){
+  return `<form id="cf" class="card" style="display:flex;flex-direction:column;gap:10px">
+  <button type="button" class="btn" id="pick">Chọn từ danh bạ điện thoại</button>
+  <p class="note" id="pickNote" hidden></p>
+  <div><label for="cn">Tên người thân</label><input id="cn" required placeholder="Ví dụ: Minh"></div>
+  <div class="row"><div><label for="cr">Là</label><select id="cr"><option>Con trai</option><option>Con gái</option><option>Con dâu</option><option>Con rể</option><option>Cháu</option><option>Hàng xóm</option><option>Bạn</option></select></div>
+  <div><label for="cc">Nhận tin qua</label><select id="cc"><option>Zalo</option><option>Tin nhắn SMS</option><option>Gọi điện</option></select></div></div>
+  <div><label for="cp">Số điện thoại</label><input id="cp" required inputmode="tel" placeholder="09xx xxx xxx"></div>
+  <button class="btn pri" type="submit">Thêm người thân</button></form>`;
+}
+function bindContacts(rerender){
+  $('cf').onsubmit=e=>{e.preventDefault();const n=$('cn').value.trim(),p=$('cp').value.trim();if(!n||!p)return;S.contacts.push({name:n,rel:$('cr').value,phone:p,ch:$('cc').value});save();rerender()};
+  $('pick').onclick=async()=>{
+    const note=$('pickNote');
+    try{
+      if(!('contacts' in navigator))throw 0;
+      const r=await navigator.contacts.select(['name','tel'],{multiple:false});
+      if(r&&r[0]){$('cn').value=(r[0].name||[''])[0];$('cp').value=(r[0].tel||[''])[0]}
+    }catch(e){note.hidden=false;note.textContent='Máy này chưa cho mở danh bạ từ trang web. Trên app điện thoại bản chính thức, nút này mở danh bạ để chọn nhanh. Tạm thời nhập tay bên dưới.'}
+  };
+  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{S.contacts.splice(+b.dataset.del,1);save();rerender()});
+  document.querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>{const i=+b.dataset.up;[S.contacts[i-1],S.contacts[i]]=[S.contacts[i],S.contacts[i-1]];save();rerender()});
+}
+const PRIV=`<ul class="priv"><li>Không quảng cáo, không bán hay chia sẻ dữ liệu cho bên nào.</li><li>Vị trí chỉ gửi cho người thân <b>khi có báo động</b>, không theo dõi hằng ngày.</li><li>Chỉ người thân ${''}trong danh sách mới nhận tin.</li><li>Xoá toàn bộ dữ liệu bất cứ lúc nào trong Cài đặt.</li></ul>`;
+
+function onboard(step){
+  const st=`<div class="steps">${[1,2,3,4].map(i=>`<i class="${i<=step?'on':''}"></i>`).join('')}</div>`;
+  if(step===1){
+    app.innerHTML=`${st}<svg class="mascot pop" aria-hidden="true"><use href="#lotus"/></svg>
+    <div class="hello"><h1>Xin chào! Tôi là Sen.</h1><p class="muted" style="margin-top:8px">Mỗi ngày bấm một nút để con cháu biết mình bình an. Quên bấm thì Sen gọi hỏi thăm, rồi báo cho người thân.</p></div>
+    <form id="f1" style="display:flex;flex-direction:column;gap:12px">
+    <div class="row"><div style="flex:0 0 38%"><label for="oc">Gọi là</label><select id="oc">${['bác','bà','ông','cô','chú','mẹ','bố','anh','chị'].map(x=>`<option ${x===S.call?'selected':''}>${x}</option>`).join('')}</select></div>
+    <div><label for="on">Tên</label><input id="on" required value="${esc(S.name||'')}" placeholder="Ví dụ: Lan"></div></div>
+    <button class="big-btn" type="submit">Tiếp tục</button></form>`;
+    $('f1').onsubmit=e=>{e.preventDefault();S.name=$('on').value.trim();S.call=$('oc').value;save();onboard(2)};
+  }else if(step===2){
+    const eve=S.times.includes(1200);
+    app.innerHTML=`${st}<div class="hello"><h1>Chọn giờ hẹn mỗi ngày</h1><p class="muted" style="margin-top:8px">Sen nhắc trước giờ này. Bấm sớm hơn cũng được, ngay sau bữa sáng là dễ nhớ nhất.</p></div>
+    ${timePicker(slots()[0])}
+    <label class="toggle"><span>Thêm giờ hẹn buổi tối 20:00</span><input type="checkbox" id="eve" ${eve?'checked':''}></label>
+    <button class="big-btn" id="n2">Tiếp tục</button>`;
+    bindTimes(t=>{S.times=[t,...S.times.filter(x=>x===1200&&t!==1200)];save()});
+    $('eve').onchange=e=>{S.times=S.times.filter(x=>x!==1200);if(e.target.checked)S.times.push(1200);if(!S.times.length)S.times=[570];save()};
+    $('n2').onclick=()=>onboard(3);
+  }else if(step===3){
+    app.innerHTML=`${st}<div class="hello"><h1>Nhà ${esc(S.call)} ở đâu?</h1><p class="muted" style="margin-top:8px">Khi có báo động, người thân cần biết chính xác nơi đến.</p></div>
+    <form id="f3" style="display:flex;flex-direction:column;gap:12px">
+    <div><label for="ad">Địa chỉ nhà</label><input id="ad" required value="${esc(S.address||'')}" placeholder="Số nhà, ngõ, phường, tỉnh/thành"></div>
+    <div class="card"><label class="toggle" style="min-height:0"><span><b>Gửi vị trí khi có báo động</b></span><input type="checkbox" id="loc" ${S.shareLoc?'checked':''}></label>
+    <p class="muted" style="margin-top:6px">Chỉ khi quá giờ hẹn hoặc bấm nút khẩn cấp, Sen gửi vị trí cuối cùng của điện thoại cho người thân. Hữu ích khi ${esc(S.call)} đi ra ngoài. Không bật cũng dùng được.</p></div>
+    <button class="big-btn" type="submit">Tiếp tục</button></form>`;
+    $('f3').onsubmit=e=>{e.preventDefault();S.address=$('ad').value.trim();S.shareLoc=$('loc').checked;save();onboard(4)};
+  }else{
+    const re=()=>onboard(4);
+    app.innerHTML=`${st}<div class="hello"><h1>Ai sẽ nhận tin?</h1><p class="muted" style="margin-top:8px">Quá giờ hẹn mà ${esc(S.call)} chưa báo, Sen gọi ${esc(S.call)} trước, sau đó báo lần lượt những người này.</p></div>
+    <div>${contactList()}</div>${contactForm()}
+    <div class="card"><b>Sen giữ riêng tư cho gia đình</b>${PRIV}</div>
+    <button class="big-btn" id="n4" ${S.contacts.length?'':'disabled style="opacity:.5"'}>Xong, bắt đầu dùng</button>`;
+    bindContacts(re);$('n4').onclick=()=>{if(!S.contacts.length)return;S.done=true;save();render()};
+  }
+}
+
+function timesSheet(){
+  open(`<h2>Giờ hẹn mỗi ngày</h2>${slots().map(t=>`<div class="contact"><b>${fmtT(t)}</b>${S.times.length>1?`<button class="x" data-rt="${t}" aria-label="Bỏ giờ ${fmtT(t)}">✕</button>`:''}</div>`).join('')}
+  <p class="muted">Chọn giờ rồi bấm "Thêm giờ hẹn". Nên có 1 giờ buổi sáng và 1 giờ buổi tối.</p>${timePicker(-1)}<div class="row"><button class="btn" data-close>Xong</button><button class="btn pri" id="addT" disabled>Thêm giờ hẹn</button></div>`,()=>{
+    let pick=null;bindTimes(t=>{pick=t;$('addT').disabled=S.times.includes(t)});
+    $('addT').onclick=()=>{if(pick!==null&&!S.times.includes(pick)){S.times.push(pick);save();timesSheet()}};
+    sheet.querySelectorAll('[data-rt]').forEach(b=>b.onclick=()=>{S.times=S.times.filter(x=>x!==+b.dataset.rt);save();timesSheet()});
+  });
+}
+const menu=[
+ ['Giờ hẹn',()=>timesTxt(),timesSheet],
+ ['Người thân nhận tin',()=>S.contacts.length+' người',()=>{const re=()=>open(`<h2>Người thân nhận tin</h2><p class="muted">Thứ tự trong danh sách là thứ tự Sen gọi điện.</p><div>${contactList()}</div>${contactForm()}<button class="btn" data-close>Đóng</button>`,()=>bindContacts(re));re()}],
+ ['Chuỗi báo động','Xem các bước',()=>{open(`<h2>Khi quá giờ hẹn</h2><p class="muted">Trước giờ hẹn Sen nhắc 3 lần. Hết giờ mà chưa báo thì:</p>${ladderHtml()}<label class="toggle"><span>Gọi điện cho ${esc(S.call)} trước khi báo người thân</span><input type="checkbox" id="cs" ${S.callSelf?'checked':''}></label><p class="note">Gọi ${esc(S.call)} trước giúp tránh báo nhầm khi chỉ quên bấm.</p><button class="btn" data-close>Đóng</button>`,()=>{$('cs').onchange=e=>{S.callSelf=e.target.checked;save()}})}],
+ ['Địa chỉ và vị trí',()=>S.shareLoc?'Gửi vị trí khi báo động':'Chỉ địa chỉ',()=>{open(`<h2>Địa chỉ và vị trí</h2><div><label for="ad2">Địa chỉ nhà</label><input id="ad2" value="${esc(S.address)}"></div><label class="toggle"><span>Gửi vị trí khi có báo động</span><input type="checkbox" id="loc2" ${S.shareLoc?'checked':''}></label><p class="muted">Vị trí chỉ gửi khi quá giờ hẹn hoặc bấm nút khẩn cấp, không theo dõi hằng ngày.</p><button class="btn pri" id="sv">Lưu</button>`,()=>{$('sv').onclick=()=>{S.address=$('ad2').value.trim();S.shareLoc=$('loc2').checked;save();close()}})}],
+ ['Lời nhắc trong ngày','3 lần mỗi giờ hẹn',()=>{const s0=slots()[0];const t=[s0-150,s0-30,s0-10];const tx=[`Chào ${S.call} ${S.name}! Nhớ báo bình an trước ${fmtT(s0)} nhé.`,`${call()} ơi, còn 30 phút nữa là đến giờ hẹn.`,`${call()} bấm báo bình an giúp Sen nhé, sắp hết giờ rồi.`];open(`<h2>Sen nhắc ${S.call} thế này</h2>${t.map((m,i)=>`<div class="notif"><div class="ap"><svg><use href="#lotus"/></svg></div><div><small class="muted">${fmtT(m)}</small><br>${esc(tx[i])}</div></div>`).join('')}<button class="btn" data-close>Đóng</button>`)}],
+ ['Tạm nghỉ khi đi xa',()=>paused()?'Đang nghỉ':'Tắt',()=>{open(`<h2>Tạm nghỉ</h2><p>Đi chơi, nằm viện hay về quê với con thì tạm nghỉ để không ai bị báo nhầm.</p><div><label for="pd">Nghỉ đến hết ngày</label><input type="date" id="pd" value="${S.pause||''}"></div><div class="row"><button class="btn" id="pOff">Bỏ tạm nghỉ</button><button class="btn pri" id="pOn">Lưu</button></div>`,()=>{$('pOn').onclick=()=>{S.pause=$('pd').value||null;save();close()};$('pOff').onclick=()=>{S.pause=null;save();close()}})}],
+ ['Báo bình an bằng cuộc gọi','Không cần mở app',()=>{open(`<h2>Báo bằng cuộc gọi</h2><p>Bản chính thức: ${esc(S.call)} chỉ cần nháy máy tới một số tổng đài, Sen tự ghi là đã báo bình an. Khi Sen gọi đến, ${esc(S.call)} bấm phím 1 là xong. Hợp với điện thoại bàn phím.</p><p class="muted">Bản thử chưa có số tổng đài thật.</p><button class="btn" data-close>Đóng</button>`)}],
+ ['Thử: quá giờ 1 tiếng','Giả lập',()=>{open(`<h2>Giả lập quá giờ</h2><p>Đặt giờ hẹn đầu tiên về 1 tiếng trước để xem Sen làm gì. Giờ hẹn cũ sẽ được trả lại khi bấm "Trả lại giờ hẹn".</p><div class="row"><button class="btn" data-close>Thôi</button><button class="btn warn" id="simGo">Giả lập</button></div>`,()=>{$('simGo').onclick=()=>{const m=nowMin();S.backup=S.backup||S.times.slice();const t=Math.max(0,m-60);S.times=[t];const k=today();if(S.log[k])delete S.log[k][t];save();close()}})}],
+ ['Trả lại giờ hẹn',()=>S.backup?'Sau giả lập':'—',()=>{if(S.backup){S.times=S.backup;delete S.backup;save()}close()}],
+ ['Tin đã gửi',()=>S.msgs.length+' tin',()=>{open(`<h2>Tin nhắn và cuộc gọi</h2>${S.msgs.length?S.msgs.map(m=>`<div class="msg"><small>${esc(m.t)} · ${esc(m.to)} · ${esc(m.ch)}</small>${esc(m.text)}</div>`).join(''):'<p class="muted">Chưa có tin nào.</p>'}<button class="btn" data-close>Đóng</button>`)}],
+ ['Xem như người thân','Màn hình của con',()=>{const st=state(),k=st.k;const p=paused()?['wait','Đang tạm nghỉ']:st.late.length?['no','Quá giờ '+fmtT(st.late[0])+', chưa báo']:st.anyToday?['ok','Đã báo '+Object.values(st.lg).pop()]:['wait','Chờ trước '+fmtT(st.next)];open(`<h2>Gia đình mình hôm nay</h2><div class="card fam"><svg class="face"><use href="#lotus"/></svg><div><b>${esc(who())}</b><br><span class="pill ${p[0]}">${esc(p[1])}</span>${S.mood[k]?`<br><span class="muted">Hôm nay: ${esc(S.mood[k])}</span>`:''}<br><span class="muted">${streak()} ngày liền · giờ hẹn ${timesTxt()}</span>${S.address?`<br><span class="muted">${esc(S.address)}</span>`:''}</div></div>${st.late.length?`<p class="btn warn" style="text-align:center;margin:0">Gọi cho ${esc(S.call)} ngay</p><button class="btn" id="ack">Đã liên lạc được, dừng báo động</button>`:''}<p class="note">Bản chính thức: con cài ứng dụng riêng, xem được nhiều người cùng lúc.</p><button class="btn" data-close>Đóng</button>`,()=>{const a=$('ack');if(a)a.onclick=()=>{const s=state();ladder().forEach((x,i)=>S.sent[s.k+'|'+s.late[0]+'|'+i]=1);S.log[s.k]=Object.assign({},s.lg,{[s.late[0]]:fmtT(s.m)+' (người thân xác nhận)'});sendAll(`Đã có người liên lạc được với ${who()}. Dừng báo động.`,'ok');save();close()}})}],
+ ['Quyền riêng tư','Cam kết',()=>{open(`<h2>Quyền riêng tư</h2>${PRIV}<button class="btn" data-close>Đóng</button>`)}],
+ ['Chữ to hơn',()=>S.big?'Bật':'Tắt',()=>{S.big=!S.big;save();close();openMenu()}],
+ ['Xoá dữ liệu, làm lại','Trên máy này',()=>{open(`<h2>Làm lại từ đầu?</h2><p>Xoá tên, giờ hẹn, địa chỉ, người thân và lịch sử trên máy này.</p><div class="row"><button class="btn" data-close>Thôi</button><button class="btn warn" id="rs">Xoá và làm lại</button></div>`,()=>{$('rs').onclick=()=>{S=blank();save();close()}})}],
+ ['Dùng dữ liệu mẫu','Bác Lan',()=>{S=sample();save();close()}]
+];
+function openMenu(){
+  open(`<h2>Cài đặt</h2><div class="menu">${menu.map((m,i)=>`<button data-m="${i}">${m[0]}<span>${esc(typeof m[1]==='function'?m[1]():m[1])}</span></button>`).join('')}</div><button class="btn" data-close>Đóng</button>`,()=>{sheet.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>menu[+b.dataset.m][2]())});
+}
+$('menuBtn').onclick=openMenu;
+$('sosBtn').onclick=()=>{
+  if(!S.done)return;
+  const msg=`KHẨN: ${who()} vừa bấm nút cần giúp đỡ lúc ${clock()}. Hãy gọi ngay.${S.address?' Địa chỉ: '+S.address+'.':''}${S.shareLoc?' Kèm vị trí hiện tại (bản chính thức).':''}`;
+  open(`<h2>Báo khẩn cho người thân?</h2><p>Sen sẽ nhắn và gọi lần lượt cho ${S.contacts.map(c=>esc(c.name)).join(', ')}.</p><p class="muted">Nếu nguy hiểm đến tính mạng, gọi cấp cứu <b>115</b>.</p><div class="row"><button class="btn" data-close>Thôi</button><button class="btn warn" id="sosGo">Báo khẩn</button></div>`,()=>{$('sosGo').onclick=()=>{sendAll(msg,'sos');S.contacts.forEach(c=>push(c.name,'Gọi điện tự động',`Cuộc gọi khẩn: "${who()} cần giúp đỡ."`,'sos'));save();toast('Đã báo khẩn (bản thử).')}});
+};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.innerHTML)close()});
+render();
+setInterval(()=>{if(!sheet.innerHTML)render()},60000);
+}
+</script>
+
+</body>
+</html>
